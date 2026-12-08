@@ -26,13 +26,11 @@ _Forgive me if the document is hard to read._
 
 - [No file update detecting at IDE][c1] (expecting future Rust).
 - [No root document sharing][c2] (expecting future Rust).
-- [Miss copy of document][c3] (expecting future crates for Markdown).
-- [Mysterious compilation troubles][c4] (maybe not a big deal).
+- [Mysterious compilation troubles][c3] (maybe not a big deal).
 
 [c1]: #no-file-update-detecting-at-ide
 [c2]: #no-root-document-sharing
-[c3]: #miss-copy-of-document
-[c4]: #mysterious-compilation-troubles
+[c3]: #mysterious-compilation-troubles
 
 ## Examples
 
@@ -115,7 +113,7 @@ impl MyStructAlias {
 
 ### File copy
 
--&nbsp;`src/lib.rs`
+\- `src/lib.rs`
 
 ```rust, ignore
 //! Welcome to my crate API document.
@@ -130,7 +128,7 @@ pub fn some_func() -> i32 {
 }
 ```
 
--&nbsp;`README.md`
+\- `README.md`
 
 ````text
 # my_crate
@@ -266,13 +264,6 @@ notation like `#![doc_share(doc)]` are not supported. (I wonder this issue will
 be resolved by [inner macro attribute][rust_issues_54726] in the future.)
 
 [rust_issues_54726]: https://github.com/rust-lang/rust/issues/54726
-
-### Miss copy of document
-
-The content of documents may change slightly when copied. This is the impact
-of the crate for CommonMark that this crate depends on. The crate is high
-precision, but currently, not perfect. Therefore, when using elaborate
-notation, please inspect the outputs by yourself.
 
 ### Mysterious compilation troubles
 

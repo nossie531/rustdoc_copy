@@ -2,9 +2,6 @@
 
 #![cfg(feature = "doc_on")]
 
-/// Message that assert event should be broken link.
-pub const EVENT_SHOULD_BE_BROKEN_LINK: &str = "Event must be broken link.";
-
 /// Message that assert format to string should be success.
 pub const FORMAT_SHOULD_SUCCESS: &str = "Format to string should be success.";
 

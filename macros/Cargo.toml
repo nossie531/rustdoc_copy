@@ -14,7 +14,7 @@ proc-macro = true
 iter_seq_ext = { optional = true, version = "0.1" }
 proc-macro2 = { optional = true, version = "1" }
 pulldown-cmark = { optional = true, version = "0.13", default-features = false }
-pulldown-cmark-to-cmark = { optional = true, version = "22"}
+pulldown-cmark-to-cmark = { optional = true, version = "23"}
 quote = { optional = true, version = "1" }
 rustc_lexer = { optional = true, version = "0.1" }
 syn = { optional = true, version = "3", features = ["full"] }

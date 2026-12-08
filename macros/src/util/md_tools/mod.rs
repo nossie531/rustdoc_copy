@@ -4,8 +4,7 @@
 //! [`pulldown_cmark_to_cmark`] crate.
 
 pub(crate) mod md_events;
-pub(crate) mod md_parse;
-pub(crate) mod md_print;
+pub(crate) mod md_facade;
 pub(crate) use fns::*;
 pub(crate) use md_outline::*;
 pub(crate) use md_path::*;

@@ -1,11 +1,11 @@
 //! Provider of [`MdParser`].
 
-use crate::util::md_tools::md_parse::*;
+use crate::util::md_tools::md_facade::*;
 use pulldown_cmark::{Options, Parser, RefDefs};
 use std::collections::HashMap;
 
 /// Base Markdown parser.
-type BaseParser<'a> = Parser<'a, BrokenLinkSolver>;
+type BaseParser<'a> = Parser<'a, MyBrokenLinkCallback>;
 
 /// Markdown parser.
 pub(crate) struct MdParser<'a> {
@@ -19,7 +19,7 @@ impl<'a> MdParser<'a> {
     /// Parse text.
     pub fn parse(text: &'a str) -> Self {
         let options = Self::options();
-        let callback = Some(BrokenLinkSolver());
+        let callback = Some(MyBrokenLinkCallback());
         let events = Parser::new_with_broken_link_callback(text, options, callback);
         let defs = Self::to_hash_map(events.reference_definitions());
         Self { events, defs }
@@ -31,7 +31,7 @@ impl<'a> MdParser<'a> {
     ///
     /// [cm]: https://commonmark.org/
     /// [rd]: https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html#markdown
-    fn options() -> Options {
+    pub fn options() -> Options {
         let mut ret = Options::empty();
         ret.insert(Options::ENABLE_TABLES);
         ret.insert(Options::ENABLE_FOOTNOTES);

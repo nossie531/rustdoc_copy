@@ -2,7 +2,7 @@
 
 use crate::doc_parts::*;
 use crate::print::{LinkAdjuster, terms::*};
-use crate::util::md_tools::md_print::*;
+use crate::util::md_tools::md_facade::*;
 use crate::util::syn_tools::*;
 use crate::util::*;
 use proc_macro2::TokenStream;
@@ -37,7 +37,7 @@ pub(crate) fn print_doc_chunk_mod(chunk_mod: &DocChunkMod) -> TokenStream {
 fn head_macro(chunk_mod: &DocChunkMod) -> TokenStream {
     let chunk = &chunk_mod.chunk().borrow();
     let events = adjust_links(chunk, chunk.head_events());
-    let md = MdPrinter::print(events);
+    let md = MdPrinter::print_without_defs(events);
     let tokens = &syn_tools::text(&md);
     templates::doc_macro(&ids::head(), tokens)
 }
@@ -46,7 +46,7 @@ fn head_macro(chunk_mod: &DocChunkMod) -> TokenStream {
 fn body_macro(chunk_mod: &DocChunkMod) -> TokenStream {
     let chunk = &chunk_mod.chunk().borrow();
     let events = adjust_links(chunk, chunk.body_events());
-    let md = MdPrinter::print(events);
+    let md = MdPrinter::print_without_defs(events);
     let tokens = &syn_tools::text(&md);
     templates::doc_macro(&ids::body(), tokens)
 }

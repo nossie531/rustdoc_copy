@@ -1,11 +1,11 @@
 //! Utility functions for Markdown.
 
-use crate::util::md_tools::md_print::*;
+use crate::util::md_tools::md_facade::*;
 use pulldown_cmark::{Event, HeadingLevel, Tag, TagEnd};
 
 /// Returns plain text of Markdown events.
 pub(crate) fn text<'a>(events: impl Iterator<Item = Event<'a>>) -> String {
-    MdPrinter::raw_print(events.filter(|x| matches!(x, Event::Text(_))))
+    MdPrinter::print(events.filter(|x| matches!(x, Event::Text(_))))
 }
 
 /// Returns event with added heading level.

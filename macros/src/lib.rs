@@ -73,7 +73,7 @@ pub fn doc_share(attr: pm::TokenStream, body: pm::TokenStream) -> pm::TokenStrea
 ///
 /// This attribute is often used with settings like followings.
 ///
-/// -&nbsp;`Cargo.toml`
+/// \- `Cargo.toml`
 ///
 /// ```text
 /// [package]
@@ -91,7 +91,7 @@ pub fn doc_share(attr: pm::TokenStream, body: pm::TokenStream) -> pm::TokenStrea
 /// all-features = true
 /// ```
 ///
-/// -&nbsp;`.vscode/settings.json`
+/// \- `.vscode/settings.json`
 ///
 /// ```text
 /// {"rust-analyzer.cargo.allFeatures": true}

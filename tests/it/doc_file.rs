@@ -20,7 +20,7 @@ fn simple() {
 }
 
 #[test]
-fn with_cmark_features() {
+fn with_common_mark_features() {
     use doc::sub::footnotes as ft;
     use doc::sub::image_definitions as id;
     use doc::sub::link_definitions as ld;

@@ -242,7 +242,7 @@ fn test_various_self() {
         (tgt3::top!(), "Document of [`Self`](target3)."),
         (tgt4::top!(), "Document of [some item](target4)."),
         (tgt5::top!(), "Document of [some item](target5)."),
-        (tgt6::base::top!(), "Document of [`Self<T>`](Target6<T>)."),
+        (tgt6::base::top!(), "Document of [`Self<T>`](Target6\\<T\\>)."),
         (tgt7::base::top!(), "Document of [`Self`](array)."),
         (tgt8::base::top!(), "Document of [`Self`](fn)."),
         (tgt9::base::top!(), "Document of [`Self`](pointer)."),
