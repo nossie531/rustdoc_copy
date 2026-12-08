@@ -24,13 +24,13 @@ _Forgive me if the document is hard to read._
 
 🤔 Cons
 
-- [No file update detecting at IDE][c1] (expecting futrue Rust).
-- [No root document sharing][c2] (expecting futrue Rust).
-- [Miss copy of document][c3] (expecting futrue crates for Markdown).
+- [No file update detecting at IDE][c1] (expecting future Rust).
+- [No root document sharing][c2] (expecting future Rust).
+- [Miss copy of document][c3] (expecting future crates for Markdown).
 - [Mysterious compilation troubles][c4] (maybe not a big deal).
 
 [c1]: #no-file-update-detecting-at-ide
-[c2]: #no-root-document-shareing
+[c2]: #no-root-document-sharing
 [c3]: #miss-copy-of-document
 [c4]: #mysterious-compilation-troubles
 
@@ -175,7 +175,7 @@ Partial document is specified by path with following components.
 
 4. **Section module**
 
-   Select sub section _recursively_ in target Rust item.
+   Select subsection _recursively_ in target Rust item.
 
    | ID                                   | Description   |
    | --                                   | --            |
@@ -209,7 +209,7 @@ Section identification by title has two subtly different styles.
   - This style is used in fragment key in [`doc_file`].
   - This style follows heading anchor rule of GFM.
   - Spaces in the titles are replaced into hyphen ('`-`').
-  - Sequential numers are used if same titles exist in the one document.
+  - Sequential numbers are used if same titles exist in the one document.
 
 - **Local style**
   
@@ -221,18 +221,18 @@ Section identification by title has two subtly different styles.
 
 ### Link adjustments
 
-To prevent broken links, folowing mechanisms are supported.
+To prevent broken links, following mechanisms are supported.
 
-- **Link embeding**
+- **Link embedding**
 
-  Up for partial copy, reference style link is converted to inline style.
+  In case of partial copy, reference style link is converted to inline style.
 
-  (In contrast, footnotes are not adjusted. Because they lack embeding ability.
+  (In contrast, footnotes are not adjusted. Because they lack embedding ability.
   So, use `defs!` macro instead.)
 
 - **Special `Self`**
 
-  Up for `Self` keyword meaning changes, `doc_share::Self` is prepared.
+  In case of `Self` keyword target changes, `doc_share::Self` is supported.
 
   See ["`doc_share::Self`"][doc_share#doc-share-self] section in [`doc_share`]
   document for more detail.
@@ -243,12 +243,12 @@ To prevent broken links, folowing mechanisms are supported.
 
 - **Copy guard**
 
-  Up for API links in `README.md`, URLs under the copy guard path are ignored.
+  In case of situations like API links at `README.md`, `!copy_guard` is supported.
 
   See ["Link copy guard"][doc_file#link-copy-guard] section in [`doc_file`]
   document for more detail.
 
-## Trouble shooting
+## Troubleshooting
 
 ### No file update detecting at IDE
 
@@ -259,7 +259,7 @@ by [`proc_macro::tracked::path`][ptp] in the future.)
 
 [ptp]: https://doc.rust-lang.org/proc_macro/tracked/fn.path.html
 
-### No root document shareing
+### No root document sharing
 
 At `doc_share`, root documents of Rust files are not supported. This is because
 notation like `#![doc_share(doc)]` are not supported. (I wonder this issue will

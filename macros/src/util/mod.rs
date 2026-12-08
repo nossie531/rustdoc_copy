@@ -5,8 +5,8 @@
 pub(crate) mod md_tools;
 pub(crate) mod naming;
 pub(crate) mod syn_tools;
-pub(crate) use funcs::*;
+pub(crate) use fns::*;
 pub(crate) use rs_tokens::*;
 
-mod funcs;
+mod fns;
 mod rs_tokens;

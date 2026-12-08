@@ -6,7 +6,7 @@
 #![cfg_attr(feature = "doc_on", doc = doc::sub::core_items::all!())]
 #![cfg_attr(feature = "doc_on", doc = doc::sub::examples::all!())]
 #![cfg_attr(feature = "doc_on", doc = doc::sub::tips::all!())]
-#![cfg_attr(feature = "doc_on", doc = doc::sub::trouble_shooting::all!())]
+#![cfg_attr(feature = "doc_on", doc = doc::sub::troubleshooting::all!())]
 #![warn(missing_docs)]
 #![cfg_attr(not(test), no_std)]
 

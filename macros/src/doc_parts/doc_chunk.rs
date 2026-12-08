@@ -96,7 +96,7 @@ impl<'a> DocChunk<'a> {
         this.chunks.last().unwrap().clone()
     }
 
-    /// Returns document chank matched given key.
+    /// Returns document chunk matched given key.
     pub fn extract(&mut self, key: Option<&str>) -> Option<Self> {
         let chunk = &mut find(self, key)?;
         adjust_root_heading(chunk, matches!(key, Some(MdPath::ANONYMOUS_ROOT)));
@@ -136,7 +136,7 @@ impl<'a> DocChunk<'a> {
             }
         }
 
-        // Adjust heading level in sub tree.
+        // Adjust heading level in subtree.
         fn adjust_tree_level(chunk: &mut DocChunk, delta: i8) {
             adjust_chunk_level(chunk, delta);
             for mut chunk in chunk.borrow().chunks.iter().cloned() {

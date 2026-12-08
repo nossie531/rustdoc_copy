@@ -23,7 +23,7 @@ impl<'a, I> MdSplitter<'a, I>
 where
     I: Iterator<Item = Event<'a>>,
 {
-    /// Creates an new instance.
+    /// Creates a new instance.
     pub fn new(events: I) -> Self {
         Self {
             events: events.peekable(),

@@ -7,7 +7,7 @@ pub(crate) fn read_attr(attr: &syn::Attribute) -> Option<String> {
     Some(trim_doc_first_sp(&doc_val(attr)?).to_string())
 }
 
-/// Returns concatinated `doc` attribute values.
+/// Returns concatenated `doc` attribute values.
 pub(crate) fn read_attrs(attrs: &[syn::Attribute]) -> String {
     attrs
         .iter()

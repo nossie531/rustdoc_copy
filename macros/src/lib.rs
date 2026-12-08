@@ -1,4 +1,4 @@
-//! Procedual macros for crate `rustdoc_copy`.
+//! Procedural macros for crate `rustdoc_copy`.
 //!
 //! _The author of this crate is not good at English._  
 //! _Forgive me if the document is hard to read._
@@ -26,7 +26,7 @@ pub fn doc_file(input: pm::TokenStream) -> pm::TokenStream {
 /// This is similar to `Self` at there. But while the latter changes
 /// the meaning of the target before and after copying the document,
 /// the former keeps the target.
-/// 
+///
 /// In shortcut style link, `"doc_share::"` prefix is removed
 /// at link text. For example, ``[`doc_share::Self::item`]`` is
 /// parsed as ``[`Self::item`](SomeTarget::item)``.
@@ -56,7 +56,7 @@ pub fn doc_share(attr: pm::TokenStream, body: pm::TokenStream) -> pm::TokenStrea
 ///
 /// # Build acceleration
 ///
-/// This crate is bit heavy (As of 2026, default build takes several seconds
+/// This crate is a bit heavy (As of 2026, default build takes several seconds
 /// on the author's environment). Because it includes parser crates for Rust
 /// and Markdown text. And sadly, `Cargo.toml` has `dev-dependencies` but no
 /// `doc-dependencies`. As a result, outside of documentation, this crate is

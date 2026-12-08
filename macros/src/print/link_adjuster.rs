@@ -70,17 +70,17 @@ impl LinkAdjuster {
         })
     }
 
-    /// Retruns event that adjusted for URL embeding.
+    /// Returns event that adjusted for URL embedding.
     fn adjust_for_embed<'i>(&self, event: &Event<'i>) -> Event<'i> {
         match event {
             Event::Start(Tag::Link { .. }) => {
                 let url_event = UrlEvent::try_new_link(event).unwrap();
-                let link_type = Self::to_embeding_type(&url_event.link_type());
+                let link_type = Self::to_embedding_type(&url_event.link_type());
                 url_event.with_link_type(link_type).to_link()
             }
             Event::Start(Tag::Image { .. }) => {
                 let url_event = UrlEvent::try_new_image(event).unwrap();
-                let link_type = Self::to_embeding_type(&url_event.link_type());
+                let link_type = Self::to_embedding_type(&url_event.link_type());
                 url_event.with_link_type(link_type).to_image()
             }
             _ => event.clone(),
@@ -136,8 +136,8 @@ impl LinkAdjuster {
         matches!(event, Event::End(TagEnd::Link))
     }
 
-    /// Returns embeding link type for given link type.
-    fn to_embeding_type(link_type: &LinkType) -> LinkType {
+    /// Returns embedding link type for given link type.
+    fn to_embedding_type(link_type: &LinkType) -> LinkType {
         match link_type {
             LinkType::Reference => LinkType::Inline,
             LinkType::Collapsed => LinkType::Inline,

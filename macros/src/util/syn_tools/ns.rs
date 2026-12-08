@@ -3,7 +3,7 @@
 use proc_macro2::Span;
 use syn::punctuated::Punctuated;
 
-/// Retruns a new identifier.
+/// Returns a new identifier.
 pub(crate) fn id(id: &str) -> syn::Ident {
     syn::Ident::new(id, Span::mixed_site())
 }

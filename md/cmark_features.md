@@ -4,13 +4,13 @@
 
 [link][lnk].
 
-[lnk]: http://www.example.com/
+[lnk]: https://www.example.com/
 
 ## Image definitions
 
 ![image][img]
 
-[img]: http://www.example.com/img.png
+[img]: https://www.example.com/img.png
 
 ## Strike through
 
@@ -35,4 +35,4 @@
 
 Some text[^1].
 
-[^1]: http://www.example.com/
+[^1]: https://www.example.com/

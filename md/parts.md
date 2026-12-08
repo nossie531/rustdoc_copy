@@ -20,4 +20,4 @@ Sub2 2nd.
 
 Sub2 3rd.
 
-[link]: http://www.example.com/
+[link]: https://www.example.com/

@@ -5,7 +5,7 @@ fn simple() {
     use doc::sub::sample as fst;
     doc_file!(doc, "md/simple.md");
 
-    let datas = [
+    let data = [
         (doc::head!(), ""),
         (doc::body!(), ""),
         (doc::top!(), ""),
@@ -14,7 +14,7 @@ fn simple() {
         (fst::top!(), "# Sample\n\nThis is sample."),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }
@@ -31,17 +31,17 @@ fn with_cmark_features() {
     doc_file!(doc, "md/cmark_features.md#");
 
     #[rustfmt::skip]
-    let datas = [
-        (ld::body!(), "[link](http://www.example.com/)."),
-        (id::body!(), "![image](http://www.example.com/img.png)"),
+    let data = [
+        (ld::body!(), "[link](https://www.example.com/)."),
+        (id::body!(), "![image](https://www.example.com/img.png)"),
         (st::body!(), "~~deleted~~."),
         (sp::body!(), "“quoted”."),
         (tl::body!(), "* [ ] Task1\n* [x] Task2"),
         (ta::body!(), "|Head1|Head2|\n|-----|-----|\n|Cell1|Cell2|"),
-        (ft::body!(), "Some text[^1].\n\n[^1]: http://www.example.com/"),
+        (ft::body!(), "Some text[^1].\n\n[^1]: https://www.example.com/"),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }
@@ -49,13 +49,13 @@ fn with_cmark_features() {
 #[test]
 fn with_root_fragment() {
     doc_file!(doc, "md/simple.md#");
-    let datas = [
+    let data = [
         (doc::head!().trim(), ""),
         (doc::body!().trim(), "This is sample."),
         (doc::top!().trim(), "This is sample."),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }
@@ -63,13 +63,13 @@ fn with_root_fragment() {
 #[test]
 fn with_unofficial_header() {
     doc_file!(doc, "md/unofficial_header.md#");
-    let datas = [
+    let data = [
         (doc::head!().trim(), ""),
         (doc::body!().trim(), "This is sample."),
         (doc::top!().trim(), "This is sample."),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }
@@ -85,7 +85,7 @@ fn with_multi_sections() {
     doc_file!(doc, "md/multi_sections.md#");
 
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (doc_a::head!(), vec!["# Section A"]),
         (doc_b::head!(), vec!["# Section B"]),
         (doc_ax::head!(), vec!["## Section x"]),
@@ -104,7 +104,7 @@ fn with_multi_sections() {
         (doc_b::all!(), vec![doc_b::top!(), doc_bx::all!(), doc_by::all!()]),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe.join("\n\n").trim());
     }
 }
@@ -115,10 +115,10 @@ fn with_parts() {
     use doc::sub::sub2;
     doc_file!(doc, "md/parts.md");
 
-    let datas = [
+    let data = [
         (doc::head!(), vec!["Root 1st."]),
         (doc::body!(), vec!["Root 2nd.\n\nRoot 3rd."]),
-        (doc::defs!(), vec!["[link]: http://www.example.com/"]),
+        (doc::defs!(), vec!["[link]: https://www.example.com/"]),
         (doc::subs!(), vec![sub1::all!(), sub2::all!()]),
         (doc::top!(), vec![doc::head!(), doc::body!()]),
         (doc::all!(), vec![doc::top!(), doc::subs!(), doc::defs!()]),
@@ -134,7 +134,7 @@ fn with_parts() {
         (sub2::all!(), vec![sub2::top!(), sub2::subs!()]),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe.join("\n\n").trim());
     }
 }
@@ -147,7 +147,7 @@ fn with_common_titles_in_sec() {
     doc_file!(doc, "md/common_titles_in_sec.md#");
 
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (sec0::head!(), vec!["# Common title"]),
         (sec1::head!(), vec!["# Common title"]),
         (sec2::head!(), vec!["# Common title"]),
@@ -157,7 +157,7 @@ fn with_common_titles_in_sec() {
         (doc::all!(), vec![doc::top!(), sec0::all!(), sec1::all!(), sec2::all!()]),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe.join("\n\n").trim());
     }
 }
@@ -168,7 +168,7 @@ fn with_common_titles_in_doc() {
     doc_file!(sec_b_sub, "md/common_titles_in_doc.md#common-title-1");
     doc_file!(sec_c_sub, "md/common_titles_in_doc.md#common-title-2");
 
-    let datas = [
+    let data = [
         (sec_a_sub::head!(), "# Common title"),
         (sec_b_sub::head!(), "# Common title"),
         (sec_c_sub::head!(), "# Common title"),
@@ -177,7 +177,7 @@ fn with_common_titles_in_doc() {
         (sec_c_sub::body!(), "Section C sub."),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }
@@ -188,17 +188,17 @@ fn with_links() {
     doc_file!(doc, "md/links.md#");
 
     #[rustfmt::skip]
-    let datas = [
-        (sub::inline::body!(), "[link](http://www.example.com/)"),
-        (sub::shortcut::body!(), "[link-sc](http://www.example.com/)"),
-        (sub::collapsed::body!(), "[link-cl](http://www.example.com/)"),
-        (sub::reference::body!(), "[link-ref](http://www.example.com/)"),
+    let data = [
+        (sub::inline::body!(), "[link](https://www.example.com/)"),
+        (sub::shortcut::body!(), "[link-sc](https://www.example.com/)"),
+        (sub::collapsed::body!(), "[link-cl](https://www.example.com/)"),
+        (sub::reference::body!(), "[link-ref](https://www.example.com/)"),
         (sub::shortcut_unknown::body!(), "[link-sc-unknown]"),
         (sub::collapsed_unknown::body!(), "[link-cl-unknown][]"),
         (sub::reference_unknown::body!(), "[link-ref-unknown][link-ref-unknown]"),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }
@@ -209,13 +209,13 @@ fn with_copy_guard() {
     doc_file!(doc, "md/copy_guard.md#");
 
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (sub::inline::body!(), "[link]"),
         (sub::shortcut::body!(), "[link-sc]"),
         (sub::reference::body!(), "[link-ref][link-ref]"),
     ];
 
-    for (asis, tobe) in datas {
+    for (asis, tobe) in data {
         assert_eq!(asis.trim(), tobe);
     }
 }

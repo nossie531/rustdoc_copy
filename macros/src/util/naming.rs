@@ -35,7 +35,7 @@ pub(crate) fn to_lsc_rust_id(text: &str) -> String {
     ret
 }
 
-/// Returns trimed text.
+/// Returns trimmed text.
 fn trim_none_xid(text: &str) -> &str {
     let mut range = None as Option<Range<usize>>;
     for (i, ch) in text.char_indices() {
@@ -53,7 +53,7 @@ fn trim_none_xid(text: &str) -> &str {
 
 #[test]
 fn test_to_lower_snake_case_rust_id() {
-    let datas = [
+    let data = [
         ("", "".to_string()),
         (" ", "".to_string()),
         ("🚩", "".to_string()),
@@ -67,7 +67,7 @@ fn test_to_lower_snake_case_rust_id() {
         ("SomeWord", "someword".to_string()),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = to_lsc_rust_id(text);
         assert_eq!(asis, tobe);
     }

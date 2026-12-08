@@ -27,7 +27,7 @@ impl<'a> EventBuffer<'a> {
     ///
     /// # Panics
     ///
-    /// Panics if event nest level is overflowed or underflowed.
+    /// Panics if event nest level overflows or underflows.
     pub fn input(&mut self, event: Event<'a>) -> Option<Vec<Event<'a>>> {
         debug_assert!((self.nest_lv == 0) == self.buf.is_empty());
 

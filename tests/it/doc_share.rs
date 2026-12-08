@@ -72,13 +72,13 @@ fn test_type() {
 #[test]
 fn test_enum() {
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (doc::base::all!(), "Document of [`Self`](TargetItem)."),
         (doc::side::Variant1::all!(), "1st item of [`Self`](TargetItem)."),
         (doc::side::Variant2::all!(), "2nd item of [`Self`](TargetItem)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }
@@ -97,13 +97,13 @@ fn test_enum() {
 #[test]
 fn test_impl_inherent() {
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (doc::base::all!(), "Document of [`Self`](SomeType)."),
         (doc::side::CONST::all!(), "1st item of [`Self`](SomeType)."),
         (doc::side::method::all!(), "2nd item of [`Self`](SomeType)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }
@@ -125,13 +125,13 @@ fn test_impl_inherent() {
 #[test]
 fn test_impl_trait() {
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (doc::base::all!(), "Document of [`Self`](SomeType)."),
         (doc::side::Type::all!(), "1st item of [`Self`](SomeType)."),
         (doc::side::method::all!(), "2nd item of [`Self`](SomeType)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }
@@ -158,13 +158,13 @@ fn test_impl_trait() {
 #[test]
 fn test_struct_normal() {
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (doc::base::all!(), "Document of [`Self`](TargetItem)."),
         (doc::side::field1::all!(), "1st item of [`Self`](TargetItem)."),
         (doc::side::field2::all!(), "2nd item of [`Self`](TargetItem)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }
@@ -183,13 +183,13 @@ fn test_struct_normal() {
 #[test]
 fn test_struct_tuple() {
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (doc::base::all!(), "Document of [`Self`](TargetItem)."),
         (doc::side::v0::all!(), "1st item of [`Self`](TargetItem)."),
         (doc::side::v1::all!(), "2nd item of [`Self`](TargetItem)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }
@@ -208,14 +208,14 @@ fn test_struct_tuple() {
 #[test]
 fn test_trait() {
     #[rustfmt::skip]
-   let datas = [
+   let data = [
         (doc::base::all!(), "Document of [`Self`](TargetItem)."),
         (doc::side::CONST::all!(), "1st item of [`Self`](TargetItem)."),
         (doc::side::Type::all!(), "2nd item of [`Self`](TargetItem)."),
         (doc::side::method::all!(), "3rd item of [`Self`](TargetItem)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }
@@ -236,7 +236,7 @@ fn test_trait() {
 #[test]
 fn test_various_self() {
     #[rustfmt::skip]
-    let datas = [
+    let data = [
         (tgt1::top!(), "Document of [Self](target1)."),
         (tgt2::top!(), "Document of [`Self`](target2)."),
         (tgt3::top!(), "Document of [`Self`](target3)."),
@@ -253,7 +253,7 @@ fn test_various_self() {
         (tgt13::base::sub::cp::body!(), "With [`Self::item`](Target13::item)."),
     ];
 
-    for (text, tobe) in datas {
+    for (text, tobe) in data {
         let asis = text.trim();
         assert_eq!(asis, tobe);
     }

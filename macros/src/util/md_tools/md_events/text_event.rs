@@ -24,7 +24,7 @@ impl<'a> TextEvent<'a> {
         }
     }
 
-    /// Creates a instance with given text.
+    /// Creates an instance with given text.
     pub fn with_text(self, value: &str) -> Self {
         Self {
             text: CowStr::Boxed(value.to_string().into_boxed_str()),
@@ -32,7 +32,7 @@ impl<'a> TextEvent<'a> {
         }
     }
 
-    /// Retruns event.
+    /// Returns event.
     pub fn to_event(&self) -> Event<'a> {
         match self.is_code {
             false => Event::Text(self.text.clone()),

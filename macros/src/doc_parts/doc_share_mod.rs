@@ -1,6 +1,6 @@
 //! Provider of [`DocShareMod`].
 
-/// Mmodule parts for [`doc_share`][crate::doc_share].
+/// Module parts for [`doc_share`][crate::doc_share].
 pub(crate) struct DocShareMod<'a> {
     /// ID of document module.
     mod_id: &'a syn::Ident,

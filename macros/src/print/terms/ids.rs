@@ -17,7 +17,7 @@ const SUBS: &str = "subs";
 /// Name of definitions macros.
 const DEFS: &str = "defs";
 
-/// Name of all mcacros.
+/// Name of all macros.
 const ALL: &str = "all";
 
 /// Name of base modules.
@@ -26,7 +26,7 @@ const BASE: &str = "base";
 /// Name of side modules.
 const SIDE: &str = "side";
 
-/// Name of sub module.
+/// Name of submodule.
 const SUB: &str = "sub";
 
 /// Returns ID of head macros.

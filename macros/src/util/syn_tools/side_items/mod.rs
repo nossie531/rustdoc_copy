@@ -1,5 +1,5 @@
 //! Side items.
-//! 
+//!
 //! This module provides new types for each syntax type, implementing
 //! [`SideItem`](super::SideItem).
 

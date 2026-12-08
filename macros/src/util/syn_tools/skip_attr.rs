@@ -9,7 +9,7 @@ use syn::parse::{Parse, ParseStream};
 /// an item includes tokens of their attributes. However, we sometimes want to
 /// exclude tokens of their attributes from error span. To achieve this, This
 /// type reverts the parsed item to token stream, and skips attributes, and
-/// re-parses rest token stream as item again.
+/// reparses rest token stream as item again.
 pub struct SkipAttr {
     item: syn::Item,
 }

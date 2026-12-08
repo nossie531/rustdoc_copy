@@ -22,13 +22,13 @@
 /// ## Heading Level adjust
 ///
 /// Heading level adjust works with [fragment key](#fragment-key).\
-/// This adjust target heading of fragment key to level 1.\
+/// This adjusts target heading of fragment key to level 1.\
 /// And adjust levels of subsequent headings relative to it.
 ///
 /// ## Link copy guard
 ///
-/// `!copy_guard` is a special reference definition with this crate.\
-/// All URLs of links in Markdown, including the guard path, are disabled.
+/// `!copy_guard` is a special reference definition for this crate.\
+/// All reference definitions with URL under the copy guard are disabled.
 ///
 /// This is primarily intended for use in `README.md`, like the following.
 /// This ensures that the links in rustdoc are valid even if `docs.rs`

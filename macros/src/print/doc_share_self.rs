@@ -35,7 +35,7 @@ use iter_seq_ext::prelude::*;
 /// - It generates compilation error! automatically about invalid tokens.
 /// - This behavior acts only in procedural macro context.
 /// - This behavior can prevent by <code>[proc_macro2]::fallback::force</code>.
-/// - However, this feature is not documented and seemes unofficial.
+/// - However, this feature is not documented and seems unofficial.
 ///
 /// [`from_str`]: std::str::FromStr::from_str
 pub(crate) fn is_target(value: &str) -> bool {
@@ -100,7 +100,7 @@ fn item_path<'a>(item: &'a str) -> [RsToken<'a>; 1] {
     [RsToken::new(item, rustc_lexer::TokenKind::Ident)]
 }
 
-/// Returns given text with backticks trimed.
+/// Returns the given text with trailing backticks removed.
 fn trim_backtick(value: &str) -> &str {
     util::trim_circumfix(value, "`")
 }

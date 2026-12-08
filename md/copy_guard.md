@@ -1,19 +1,19 @@
 # Sample
 
-[!copy_guard]: http://www.example.com/
+[!copy_guard]: https://www.example.com/
 
 ## Inline
 
-[link](http://www.example.com/some_page)
+[link](https://www.example.com/some_page)
 
 ## Shortcut
 
 [link-sc]
 
-[link-sc]: http://www.example.com/some_page
+[link-sc]: https://www.example.com/some_page
 
 ## Reference
 
 [link-ref][link-ref]
 
-[link-ref]: http://www.example.com/some_page
+[link-ref]: https://www.example.com/some_page

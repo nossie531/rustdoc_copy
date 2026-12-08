@@ -2,25 +2,25 @@
 
 ## Inline
 
-[link](http://www.example.com/)
+[link](https://www.example.com/)
 
 ## Shortcut
 
 [link-sc]
 
-[link-sc]: http://www.example.com/
+[link-sc]: https://www.example.com/
 
 ## Collapsed
 
 [link-cl][]
 
-[link-cl]: http://www.example.com/
+[link-cl]: https://www.example.com/
 
 ## Reference
 
 [link-ref][link-ref]
 
-[link-ref]: http://www.example.com/
+[link-ref]: https://www.example.com/
 
 ## Shortcut unknown
 

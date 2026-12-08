@@ -1,4 +1,4 @@
-//! Tests that should be compile errors.
+//! Tests that should be compiled errors.
 
 /// File not found.
 ///
