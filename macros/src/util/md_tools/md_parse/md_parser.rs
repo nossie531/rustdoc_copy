@@ -25,16 +25,6 @@ impl<'a> MdParser<'a> {
         Self { events, defs }
     }
 
-    /// Returns map of Markdown definitions part.
-    pub(crate) fn to_hash_map(rd: &RefDefs) -> HashMap<String, String> {
-        let mut ret = HashMap::new();
-        for (key, def) in rd.iter() {
-            ret.insert(key.to_string(), def.dest.to_string());
-        }
-
-        ret
-    }
-
     /// Markdown parsing options.
     ///
     /// Rustdoc uses [CommonMark][cm] syntax with several [extensions][rd].
@@ -48,6 +38,16 @@ impl<'a> MdParser<'a> {
         ret.insert(Options::ENABLE_TASKLISTS);
         ret.insert(Options::ENABLE_STRIKETHROUGH);
         ret.insert(Options::ENABLE_SMART_PUNCTUATION);
+        ret
+    }
+
+    /// Returns map of Markdown definitions part.
+    fn to_hash_map(rd: &RefDefs) -> HashMap<String, String> {
+        let mut ret = HashMap::new();
+        for (key, def) in rd.iter() {
+            ret.insert(key.to_string(), def.dest.to_string());
+        }
+
         ret
     }
 }
