@@ -128,7 +128,7 @@ fn api_id(item: &syn::Item) -> Option<syn::Ident> {
 fn type_api_id(ty: &syn::Type) -> Option<syn::Ident> {
     match ty {
         syn::Type::Array(_) => Some(ns::id("array")),
-        syn::Type::BareFn(_) => Some(ns::id("fn")),
+        syn::Type::FnPtr(_) => Some(ns::id("fn")),
         syn::Type::Ptr(_) => Some(ns::id("pointer")),
         syn::Type::Reference(_) => Some(ns::id("reference")),
         syn::Type::Slice(_) => Some(ns::id("slice")),
