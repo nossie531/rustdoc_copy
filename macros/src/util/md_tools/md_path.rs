@@ -1,7 +1,7 @@
 //! Provider of [`MdPath`].
 
 /// Markdown path.
-pub(crate) struct MdPath<'a> {
+pub struct MdPath<'a> {
     /// File path.
     path: &'a str,
     /// Fragment key,

@@ -3,16 +3,16 @@
 use crate::doc_parts::*;
 
 /// Module parts for [`doc_file`][crate::doc_file].
-pub(crate) struct DocFileMod<'a> {
+pub struct DocFileMod<'a, 'd> {
     /// ID of document module.
     mod_id: &'a syn::Ident,
     /// Document chunk.
-    chunk: &'a DocChunk<'a>,
+    chunk: &'a DocChunk<'d>,
 }
 
-impl<'a> DocFileMod<'a> {
+impl<'a, 'd> DocFileMod<'a, 'd> {
     /// Creates a new instance.
-    pub fn new(mod_id: &'a syn::Ident, chunk: &'a DocChunk<'a>) -> Self {
+    pub fn new(mod_id: &'a syn::Ident, chunk: &'a DocChunk<'d>) -> Self {
         Self { mod_id, chunk }
     }
 
@@ -22,7 +22,7 @@ impl<'a> DocFileMod<'a> {
     }
 
     /// Returns document chunk.
-    pub fn chunk(&self) -> &'a DocChunk<'a> {
+    pub fn chunk(&self) -> &'a DocChunk<'d> {
         self.chunk
     }
 }

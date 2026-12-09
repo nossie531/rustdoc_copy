@@ -6,16 +6,19 @@ use crate::util::*;
 use crate::*;
 use proc_macro2::TokenStream;
 use quote::ToTokens;
-use std::fs;
+use uritemplate::UriTemplate;
+use std::{env, fs};
 use syn::parse::{Parse, ParseStream};
-use syn::{Error, Token};
+use syn::{Error, LitStr, Token};
 
 /// Syntax node of [`doc_file`] macro.
-pub(crate) struct DocFileNode {
+pub struct DocFileNode {
     /// ID of document module.
     mod_id: syn::Ident,
     /// Markdown document path.
     md_path: syn::LitStr,
+    /// Copy guard url.
+    copy_guard: Option<syn::LitStr>,
 }
 
 impl DocFileNode {
@@ -31,9 +34,21 @@ impl DocFileNode {
 impl Parse for DocFileNode {
     fn parse(input: ParseStream) -> syn::Result<Self> {
         let mod_id = input.parse()?;
-        let _sep = input.parse::<Token![,]>()?;
+        let _comma = input.parse::<Token![,]>()?;
         let md_path = input.parse::<syn::LitStr>()?;
-        Ok(Self { mod_id, md_path })
+        let copy_guard = input
+            .peek(Token![,])
+            .then(|| {
+                let _comma = input.parse::<Token![,]>();
+                input.parse::<syn::LitStr>()
+            })
+            .transpose()?;
+
+        Ok(Self {
+            mod_id,
+            md_path,
+            copy_guard,
+        })
     }
 }
 
@@ -55,8 +70,8 @@ impl ToTokens for DocFileNode {
         };
 
         // Extract document chunk from fragment key.
-        let chunk = &mut parse::parse_md_file(md);
-        let chunk = &match chunk.extract(md_path.key()) {
+        let root_chunk = &mut parse::parse_doc(md);
+        let target_chunk = &match root_chunk.extract(md_path.key()) {
             Some(x) => x,
             None => {
                 let err_pos = self.md_path.to_token_stream();
@@ -66,11 +81,23 @@ impl ToTokens for DocFileNode {
             }
         };
 
-        // Wrap document chunk as document module.
-        let id = &self.mod_id;
-        let doc_mod = &DocFileMod::new(id, chunk);
+        // Process copy guard.
+        let copy_guard = self.copy_guard();
+        if copy_guard.as_deref().is_some_and(|x| !root_chunk.has_url_under(x)) {
+            tokens.extend(syn_tools::warn(msg::COPY_GUARD_NOT_WORKING));
+        }
 
-        // Convert document chunk to tokens.
-        tokens.extend(print::print_doc_file_mod(doc_mod));
+        // Write module tokens.
+        let id = &self.mod_id;
+        let doc_mod = &DocFileMod::new(id, target_chunk);
+        tokens.extend(print::print_doc_file_mod(doc_mod, copy_guard.as_deref()));
+    }
+}
+
+impl DocFileNode {
+    fn copy_guard(&self) -> Option<String> {
+        let pkg_ver = env::var("CARGO_PKG_VERSION").ok().unwrap();
+        let copy_guard = &LitStr::value(self.copy_guard.as_ref()?);
+        Some(UriTemplate::new(copy_guard).set("ver", pkg_ver).build())
     }
 }

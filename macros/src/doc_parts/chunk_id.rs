@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use std::iter;
 
 /// Returns Markdown fragment ID from given title.
-pub(crate) fn md_id(title: &str, used_ids: &HashSet<String>) -> String {
+pub fn md_id(title: &str, used_ids: &HashSet<String>) -> String {
     let raw_id = naming::to_fragment_id(title);
     let fst_opt = iter::once(raw_id.to_string());
     let alt_opts = (1..u32::MAX).map(|i| format!("{raw_id}-{i}"));
@@ -16,7 +16,7 @@ pub(crate) fn md_id(title: &str, used_ids: &HashSet<String>) -> String {
 }
 
 /// Returns Rust ID from given title.
-pub(crate) fn rs_id(title: &str, used_ids: &HashSet<String>) -> String {
+pub fn rs_id(title: &str, used_ids: &HashSet<String>) -> String {
     let raw_id = naming::to_lsc_rust_id(title);
     let fst_opt = iter::once(raw_id.to_string());
     let alt_opts = (1..u32::MAX).map(|i| format!("{raw_id}_{i}"));

@@ -1,7 +1,8 @@
 //! Markdown events.
 
-pub(crate) use text_event::*;
-pub(crate) use url_event::*;
+pub mod event;
+pub use label_event::*;
+pub use url_event::*;
 
-mod text_event;
+mod label_event;
 mod url_event;

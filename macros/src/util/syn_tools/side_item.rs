@@ -1,7 +1,7 @@
 //! Provider of [`SideItem`].
 
 /// Side item.
-pub(crate) trait SideItem {
+pub trait SideItem {
     /// Returns ID.
     fn id(&self, index: usize) -> String;
     /// Returns attributes.

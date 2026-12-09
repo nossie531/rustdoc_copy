@@ -8,7 +8,7 @@ use std::collections::HashMap;
 type BaseParser<'a> = Parser<'a, MyBrokenLinkCallback>;
 
 /// Markdown parser.
-pub(crate) struct MdParser<'a> {
+pub struct MdParser<'a> {
     /// Markdown events.
     pub events: BaseParser<'a>,
     /// URL definitions map.

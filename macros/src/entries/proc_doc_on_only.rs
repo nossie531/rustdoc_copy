@@ -3,7 +3,7 @@
 use proc_macro::{Delimiter, Group, Ident, Literal, Punct, Spacing, Span, TokenStream, TokenTree};
 
 /// Process [`doc_on_only`](crate::doc_on_only).
-pub(crate) fn proc_doc_on_only(_attr: TokenStream, body: TokenStream) -> TokenStream {
+pub fn proc_doc_on_only(_attr: TokenStream, body: TokenStream) -> TokenStream {
     let mut ret = TokenStream::new();
     let mut doc_flag = false;
     let iter = &mut body.into_iter();

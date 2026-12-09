@@ -1,7 +1,5 @@
 # Sample
 
-[!copy_guard]: https://www.example.com/
-
 ## Inline
 
 [link](https://www.example.com/some_page)
@@ -14,6 +12,12 @@
 
 ## Reference
 
-[link-ref][link-ref]
+[link-ref][link-def]
 
-[link-ref]: https://www.example.com/some_page
+[link-def]: https://www.example.com/some_page
+
+## Redundant
+
+[`link-redundant`][link-redundant]
+
+[link-redundant]: https://www.example.com/some_page

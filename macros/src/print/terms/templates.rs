@@ -5,7 +5,7 @@ use syn::Token;
 use syn::punctuated::Punctuated;
 
 /// Returns module tokens.
-pub(crate) fn module(id: &syn::Ident, content: &TokenStream) -> TokenStream {
+pub fn module(id: &syn::Ident, content: &TokenStream) -> TokenStream {
     quote::quote! {
         #[doc(hidden)]
         #[allow(nonstandard_style)]
@@ -14,7 +14,7 @@ pub(crate) fn module(id: &syn::Ident, content: &TokenStream) -> TokenStream {
 }
 
 /// Returns `concat!` macro tokens.
-pub(crate) fn concat<I>(values: I) -> TokenStream
+pub fn concat<I>(values: I) -> TokenStream
 where
     I: IntoIterator<Item = TokenStream>,
 {
@@ -30,7 +30,7 @@ where
 }
 
 /// Returns document text macro tokens.
-pub(crate) fn doc_macro(ident: &syn::Ident, code: &TokenStream) -> TokenStream {
+pub fn doc_macro(ident: &syn::Ident, code: &TokenStream) -> TokenStream {
     quote::quote! {
         #[doc(hidden)]
         #[allow(unused)]

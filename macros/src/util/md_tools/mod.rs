@@ -3,11 +3,11 @@
 //! This module is working with the [`pulldown_cmark`] and
 //! [`pulldown_cmark_to_cmark`] crate.
 
-pub(crate) mod md_events;
-pub(crate) mod md_facade;
-pub(crate) use fns::*;
-pub(crate) use md_outline::*;
-pub(crate) use md_path::*;
+pub mod md_events;
+pub mod md_facade;
+pub use fns::*;
+pub use md_outline::*;
+pub use md_path::*;
 
 mod fns;
 mod md_outline;

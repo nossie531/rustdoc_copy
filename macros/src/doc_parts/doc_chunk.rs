@@ -1,14 +1,12 @@
 //! Provider of [`DocChunk`].
 
-use crate::doc_parts::*;
+use crate::util::md_tools::md_events::*;
 use crate::util::md_tools::*;
 use crate::util::*;
 use pulldown_cmark::Event;
 use std::cell::{Ref, RefCell, RefMut};
+use std::collections::HashMap;
 use std::rc::{Rc, Weak};
-
-/// Copy guard definition key.
-const COPY_GUARD: &str = "!copy_guard";
 
 /// Markdown document chunk.
 ///
@@ -17,11 +15,11 @@ const COPY_GUARD: &str = "!copy_guard";
 /// - Root of document
 /// - Section of document
 #[derive(Clone)]
-pub(crate) struct DocChunk<'a>(Rc<RefCell<DocChunkCore<'a>>>);
+pub struct DocChunk<'a>(Rc<RefCell<DocChunkCore<'a>>>);
 
 /// Core of [`DocChunk`].
 #[derive(Default)]
-pub(crate) struct DocChunkCore<'a> {
+pub struct DocChunkCore<'a> {
     /// Heading level.
     level: u8,
     /// Rust ID.
@@ -29,7 +27,7 @@ pub(crate) struct DocChunkCore<'a> {
     /// Markdown Fragment ID.
     md_id: Option<String>,
     /// Meta information.
-    meta: Rc<DocMeta<'a>>,
+    meta: Rc<HashMap<String, String>>,
     /// Parent chunk.
     parent: Option<Weak<RefCell<DocChunkCore<'a>>>>,
     /// Events of head.
@@ -42,7 +40,7 @@ pub(crate) struct DocChunkCore<'a> {
 
 impl<'a> DocChunk<'a> {
     /// Creates a new empty root.
-    pub(crate) fn new_empty_root(meta: DocMeta<'a>) -> Self {
+    pub(crate) fn new_empty_root(meta: HashMap<String, String>) -> Self {
         Self(Rc::new(RefCell::new(DocChunkCore {
             meta: Rc::new(meta),
             ..Default::default()
@@ -55,6 +53,51 @@ impl<'a> DocChunk<'a> {
             level,
             ..Default::default()
         })))
+    }
+
+    /// Returns `true` if this chunk is root.
+    pub fn is_root(&self) -> bool {
+        self.borrow().parent.is_none()
+    }
+
+    /// Returns the level
+    pub fn level(&self) -> u8 {
+        self.borrow().level
+    }
+
+    /// Returns title.
+    pub fn title(&self) -> String {
+        md_tools::text(self.borrow().head_events.iter().cloned())
+    }
+
+    /// Returns Rust ID.
+    pub fn rs_id(&self) -> Option<String> {
+        self.borrow().rs_id.clone()
+    }
+
+    /// Returns Markdown Fragment ID.
+    pub fn md_id(&self) -> Option<String> {
+        self.borrow().md_id.clone()
+    }
+
+    /// Returns events of heading.
+    pub fn head_events(&self) -> impl AsRefIterator<Item = Event<'a>> + '_ {
+        Ref::map(self.borrow(), |x| &x.head_events)
+    }
+
+    /// Returns events of body.
+    pub fn body_events(&self) -> impl AsRefIterator<Item = Event<'a>> + '_ {
+        Ref::map(self.borrow(), |x| &x.body_events)
+    }
+
+    /// Returns chunks.
+    pub fn chunks(&self) -> impl AsRefIterator<Item = DocChunk<'a>> {
+        Ref::map(self.borrow(), |x| &x.chunks)
+    }
+
+    /// Returns definitions blocks.
+    pub fn defs(&self) -> impl AsKvRefIterator<Kv = (String, String)> {
+        Ref::map(self.borrow(), |x| &*x.meta)
     }
 
     /// Returns borrowed body.
@@ -73,6 +116,34 @@ impl<'a> DocChunk<'a> {
             .parent
             .as_ref()
             .map(|x| DocChunk(x.upgrade().unwrap()))
+    }
+
+    /// Returns `true` if some containing link is under the given URL.
+    pub fn has_url_under(&self, url: &str) -> bool {
+        for event in self.head_events().iter().chain(self.body_events().iter()) {
+            let Ok(url_event) = UrlEvent::try_from(event.clone()) else { continue };
+            if url_event.dest_url().starts_with(url) {
+                return true;
+            }
+        }
+
+        for chunk in self.chunks().iter() {
+            if chunk.has_url_under(url) {
+                return true;
+            }
+        }
+
+        false
+    }
+
+    /// Sets Rust ID.
+    pub fn set_rs_id(&mut self, value: String) {
+        self.borrow_mut().rs_id = Some(value);
+    }
+
+    /// Sets Markdown Fragment ID.
+    pub fn set_md_id(&mut self, value: String) {
+        self.borrow_mut().md_id = Some(value);
     }
 
     /// Appends block.
@@ -108,15 +179,15 @@ impl<'a> DocChunk<'a> {
             if is_hit(chunk, key) {
                 Some(chunk.clone())
             } else {
-                chunk.borrow().chunks().find_map(|x| find(&x, key))
+                chunk.chunks().iter().find_map(|x| find(x, key))
             }
         }
 
         // Returns `true` if key is hit at chunk.
         fn is_hit(chunk: &DocChunk, key: Option<&str>) -> bool {
             let Some(key) = key else { return true };
-            let root_hit = chunk.borrow().level() == 1 && key == MdPath::ANONYMOUS_ROOT;
-            let normal_hit = chunk.borrow().md_id() == Some(key);
+            let root_hit = chunk.level() == 1 && key == MdPath::ANONYMOUS_ROOT;
+            let normal_hit = chunk.md_id().as_deref() == Some(key);
             root_hit || normal_hit
         }
 
@@ -125,7 +196,7 @@ impl<'a> DocChunk<'a> {
             match key {
                 None => 0,
                 Some(MdPath::ANONYMOUS_ROOT) => -1,
-                _ => 1 - (chunk.borrow().level() as i8),
+                _ => 1 - (chunk.level() as i8),
             }
         }
 
@@ -152,81 +223,5 @@ impl<'a> DocChunk<'a> {
             let imports = new_events.collect::<Vec<_>>();
             chunk.head_events.extend(imports);
         }
-    }
-}
-
-impl<'a> DocChunkCore<'a> {
-    /// Returns `true` if this chunk is root.
-    pub fn is_root(&self) -> bool {
-        self.parent.is_none()
-    }
-
-    /// Returns the level
-    pub fn level(&self) -> u8 {
-        self.level
-    }
-
-    /// Returns title.
-    pub fn title(&self) -> String {
-        md_tools::text(self.head_events.iter().cloned())
-    }
-
-    /// Returns Rust ID.
-    pub fn rs_id(&self) -> Option<&str> {
-        self.rs_id.as_deref()
-    }
-
-    /// Returns Markdown Fragment ID.
-    pub fn md_id(&self) -> Option<&str> {
-        self.md_id.as_deref()
-    }
-
-    /// Target item of `Self`.
-    pub fn self_item(&self) -> Option<&'a syn::Item> {
-        self.meta.self_item()
-    }
-
-    /// Returns copy guard URL root.
-    pub fn copy_guard(&self) -> Option<&str> {
-        self.meta.defs().get(COPY_GUARD).map(|x| x.as_str())
-    }
-
-    /// Returns events of heading.
-    pub fn head_events(&self) -> impl Iterator<Item = Event<'a>> {
-        self.head_events.iter().cloned()
-    }
-
-    /// Returns events of body.
-    pub fn body_events(&self) -> impl Iterator<Item = Event<'a>> {
-        self.body_events.iter().cloned()
-    }
-
-    /// Returns definitions blocks.
-    pub fn defs(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.meta
-            .defs()
-            .iter()
-            .map(|(k, v)| (k.as_str(), v.as_str()))
-            .filter(move |(_, url)| !self.is_guarding(url))
-    }
-
-    /// Returns chunks.
-    pub fn chunks(&self) -> impl Iterator<Item = DocChunk<'a>> {
-        self.chunks.iter().cloned()
-    }
-
-    /// Returns `true` if given URL is guarded.
-    pub fn is_guarding(&self, url: &str) -> bool {
-        self.copy_guard().is_some_and(|x| url.starts_with(x))
-    }
-
-    /// Sets Rust ID.
-    pub fn set_rs_id(&mut self, value: String) {
-        self.rs_id = Some(value);
-    }
-
-    /// Sets Markdown Fragment ID.
-    pub fn set_md_id(&mut self, value: String) {
-        self.md_id = Some(value);
     }
 }

@@ -3,7 +3,7 @@
 use std::ops::Range;
 
 /// Returns fragment ID from the given text.
-pub(crate) fn to_fragment_id(text: &str) -> String {
+pub fn to_fragment_id(text: &str) -> String {
     let mut ret = String::new();
     for c in trim_none_xid(text).chars() {
         if c == ' ' {
@@ -17,7 +17,7 @@ pub(crate) fn to_fragment_id(text: &str) -> String {
 }
 
 /// Returns LSC (Lower Snake Case) Rust ID from the given text.
-pub(crate) fn to_lsc_rust_id(text: &str) -> String {
+pub fn to_lsc_rust_id(text: &str) -> String {
     let mut ret = String::new();
 
     for (i, c) in trim_none_xid(text).chars().enumerate() {

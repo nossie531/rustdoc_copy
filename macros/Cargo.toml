@@ -11,24 +11,24 @@ license.workspace = true
 proc-macro = true
 
 [dependencies]
-iter_seq_ext = { optional = true, version = "0.1" }
 proc-macro2 = { optional = true, version = "1" }
 pulldown-cmark = { optional = true, version = "0.13", default-features = false }
 pulldown-cmark-to-cmark = { optional = true, version = "23"}
 quote = { optional = true, version = "1" }
-rustc_lexer = { optional = true, version = "0.1" }
-syn = { optional = true, version = "3", features = ["full"] }
+syn = { optional = true, version = "3" }
 unicode-ident = { optional = true, version = "1" }
+uritemplate-next = { optional = true, version = "0.2" }
 
 [features]
-default = ["doc_on"]
+default = ["doc_on", "from_md", "from_rs"]
 doc_on = [
-    "dep:iter_seq_ext",
     "dep:proc-macro2",
     "dep:pulldown-cmark",
     "dep:pulldown-cmark-to-cmark",
     "dep:quote",
-    "dep:rustc_lexer",
     "dep:syn",
     "dep:unicode-ident",
+    "dep:uritemplate-next",
 ]
+from_md = []
+from_rs = ["syn?/full"]

@@ -1,13 +1,14 @@
 //! Provider of [`MdPrinter`].
 
+use crate::util::md_tools::md_events::UrlEvent;
+use crate::util::md_tools::md_facade::*;
 use crate::*;
-use pulldown_cmark::{CowStr, Event, LinkType, Tag};
+use pulldown_cmark::Event;
 use pulldown_cmark_to_cmark as cm2cm;
 use pulldown_cmark_to_cmark::Error;
-use crate::util::md_tools::md_facade::*;
 
 /// Markdown printer.
-pub(crate) struct MdPrinter {}
+pub struct MdPrinter {}
 
 impl MdPrinter {
     /// Prints Markdown.
@@ -15,7 +16,7 @@ impl MdPrinter {
         let mut md = String::new();
         let result = cm2cm::cmark(events, &mut md, MdParser::options());
         match result {
-            Ok(_) => return md,
+            Ok(_) => md,
             Err(Error::FormatFailed(_)) => unreachable!("{}", msg::FORMAT_SHOULD_SUCCESS),
             Err(_) => panic!("{}", msg::MD_PRINT_FAIL),
         }
@@ -30,7 +31,7 @@ impl MdPrinter {
     /// This is a workaround for the following behaviors.
     ///
     /// - In [`pulldown_cmark`], Rustdoc API style links are treated as broken links.
-    /// - Broken links are imported as undefined link by [`MyBrokenLinkSolver`].
+    /// - Broken links are imported as undefined link by [`MyBrokenLinkCallback`].
     /// - In [`pulldown_cmark_to_cmark`], undefined links are formatted as inline references.
     /// - As a result, undefined links cannot be displayed in their original format.
     ///
@@ -46,33 +47,19 @@ impl MdPrinter {
 
     /// Returns body length of the given Markdown text.
     fn body_len(md: &str) -> usize {
-        let reparsed_events = MdParser::parse(&md).events;
+        let reparsed_events = MdParser::parse(md).events;
         let ref_defs = reparsed_events.reference_definitions();
-        ref_defs.iter().map(|x| x.1.span.start).min().unwrap_or(md.len())
+        let ref_def_start = ref_defs.iter().map(|x| x.1.span.start).min();
+        ref_def_start.unwrap_or(md.len())
     }
 
     /// Repair event with undefined link.
     fn repair(event: Event) -> Event {
-        let Event::Start(tag) = &event else {
-            return event;
+        let url_event = match UrlEvent::try_from(event.clone()) {
+            Ok(url_event) if url_event.is_link() => url_event,
+            _ => return event,
         };
 
-        let Tag::Link { id, title, link_type, .. } = &tag else {
-            return event;
-        };
-
-        let Some(repaired_link_type) = (match link_type {
-            LinkType::ReferenceUnknown => Some(LinkType::Reference),
-            LinkType::CollapsedUnknown => Some(LinkType::Collapsed),
-            LinkType::ShortcutUnknown => Some(LinkType::Shortcut),
-            _ => None
-        }) else { return event };
-
-        Event::Start(Tag::Link {
-            id: id.clone(),
-            title: title.clone(),
-            dest_url: CowStr::Borrowed(""),
-            link_type: repaired_link_type
-        })
+        url_event.into_known().into()
     }
 }

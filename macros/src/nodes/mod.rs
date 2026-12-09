@@ -1,9 +1,11 @@
 //! Procedural macro nodes.
 
-#![cfg(feature = "doc_on")]
+crate::cfg::from_md! {
+    pub use doc_file_node::*;
+    mod doc_file_node;
+}
 
-pub(crate) use doc_file_node::*;
-pub(crate) use doc_share_node::*;
-
-mod doc_file_node;
-mod doc_share_node;
+crate::cfg::from_rs! {
+    pub use doc_share_node::*;
+    mod doc_share_node;
+}

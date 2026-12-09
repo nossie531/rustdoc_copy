@@ -4,9 +4,9 @@ use crate::util::syn_tools::side_items::*;
 use crate::util::syn_tools::*;
 use std::{iter, mem};
 
-/// Root item.
+/// Base item.
 #[repr(transparent)]
-pub(crate) struct BaseItem(syn::Item);
+pub struct BaseItem(syn::Item);
 
 impl BaseItem {
     /// Creates a new instance.

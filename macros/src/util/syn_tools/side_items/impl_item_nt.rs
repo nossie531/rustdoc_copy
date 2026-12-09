@@ -1,12 +1,12 @@
 //! Provider of [`ImplItemNt`].
 
-use crate::util::syn_tools::*;
 use crate::*;
+use crate::util::syn_tools::*;
 use std::mem;
 
-/// Newtype of [`syn::ImplItem`].
+/// New-type of [`syn::ImplItem`].
 #[repr(transparent)]
-pub(crate) struct ImplItemNt(syn::ImplItem);
+pub struct ImplItemNt(syn::ImplItem);
 
 impl ImplItemNt {
     /// Returns a new immutable reference if given item is target item.

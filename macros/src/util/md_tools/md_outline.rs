@@ -3,7 +3,7 @@
 use pulldown_cmark::{Event, Tag, TagEnd};
 
 /// Markdown outline.
-pub(crate) enum MdOutline {
+pub enum MdOutline {
     /// Heading start with heading level.
     Heading(u8),
     /// Heading end.

@@ -22,7 +22,7 @@ license.workspace = true
 rustdoc_copy_macro = { version = "=0.2.0", path = "macros", default-features = false }
 
 [features]
-default = ["doc_on"]
-doc_on = [
-    "rustdoc_copy_macro/doc_on"
-]
+default = ["doc_on", "from_md", "from_rs"]
+doc_on = ["rustdoc_copy_macro/doc_on"]
+from_md = ["rustdoc_copy_macro/from_md"]
+from_rs = ["rustdoc_copy_macro/from_rs"]

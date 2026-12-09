@@ -7,9 +7,17 @@ _Forgive me if the document is hard to read._
 
 ## Core items
 
-- [`doc_share`] - Copy rustdoc comment from other rustdoc comment.
 - [`doc_file`] - Copy rustdoc comment from Markdown file.
+- [`doc_share`] - Copy rustdoc comment from other rustdoc comment.
 - [`doc_on_only`] - Stop documentation for build speed.
+
+## Features
+
+All features are enabled by default.
+
+- `from_md` - Enable [`doc_file`].
+- `from_rs` - Enable [`doc_share`].
+- `doc_on` - Enable documentation of items with [`doc_on_only`].
 
 ## Highlights
 
@@ -26,11 +34,11 @@ _Forgive me if the document is hard to read._
 
 - [No file update detecting at IDE][c1] (expecting future Rust).
 - [No root document sharing][c2] (expecting future Rust).
-- [Mysterious compilation troubles][c3] (maybe not a big deal).
+- [Some mysterious troubles][c3] (maybe not a big deal).
 
 [c1]: #no-file-update-detecting-at-ide
 [c2]: #no-root-document-sharing
-[c3]: #mysterious-compilation-troubles
+[c3]: #some-mysterious-troubles
 
 ## Examples
 
@@ -186,8 +194,8 @@ Partial document is specified by path with following components.
 
    | ID      | Description                                   |
    | --      | --                                            |
-   | `head!` | First block (Mrakdown heading fit this group) |
-   | `body!` | Subsequent blocks                             |
+   | `head!` | First block (Mrakdown heading fits this part) |
+   | `body!` | Contents blocks                               |
    | `defs!` | Definitions (Root only)                       |
    | `subs!` | All sub sections                              |
    | `top!`  | `head!` + `body!`                             |
@@ -228,20 +236,9 @@ To prevent broken links, following mechanisms are supported.
   (In contrast, footnotes are not adjusted. Because they lack embedding ability.
   So, use `defs!` macro instead.)
 
-- **Special `Self`**
-
-  In case of `Self` keyword target changes, `doc_share::Self` is supported.
-
-  See ["`doc_share::Self`"][doc_share#doc-share-self] section in [`doc_share`]
-  document for more detail.
-
-  (In contrast, `self` and `super` keywords do not have a mechanism for
-  `doc_share`. Because attribute macros can not know module of item.
-  So, use target name directly instead.)
-
 - **Copy guard**
 
-  In case of situations like API links at `README.md`, `!copy_guard` is supported.
+  In case of situations like API links at `README.md`, copy guard is supported.
 
   See ["Link copy guard"][doc_file#link-copy-guard] section in [`doc_file`]
   document for more detail.
@@ -265,12 +262,12 @@ be resolved by [inner macro attribute][rust_issues_54726] in the future.)
 
 [rust_issues_54726]: https://github.com/rust-lang/rust/issues/54726
 
-### Mysterious compilation troubles
+### Some mysterious troubles
 
-Following compilation troubles maybe a bit tough.
+Following troubles maybe a bit tough.
 
-- [Normal path error][docs::normal_path_error]
-- [Self path warning][docs::self_path_warning]
+- [Error by macro visibility][docs::error_by_macro_visibility]
+- [Wrong reference by keywords][docs::wrong_reference_by_keywords]
 
 ## History
 
@@ -278,7 +275,6 @@ See [CHANGELOG](CHANGELOG.md).
 
 <!-- links -->
 
-[!copy_guard]: https://docs.rs/rustdoc_copy/0.2.0/
 [`doc_share`]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/attr.doc_share.html
 [`doc_file`]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/macro.doc_file.html
 [`doc_on_only`]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/attr.doc_on_only.html

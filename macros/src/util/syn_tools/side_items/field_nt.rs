@@ -3,9 +3,9 @@
 use crate::util::syn_tools::*;
 use std::mem;
 
-/// Newtype of [`syn::Field`].
+/// New-type of [`syn::Field`].
 #[repr(transparent)]
-pub(crate) struct FieldNt(syn::Field);
+pub struct FieldNt(syn::Field);
 
 impl SideItem for FieldNt {
     fn id(&self, index: usize) -> String {

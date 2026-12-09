@@ -10,11 +10,11 @@ use syn::Error;
 use syn::parse::{Parse, ParseStream};
 
 /// Syntax node of [`doc_share`] attribute macro.
-pub(crate) struct DocShareNode {
+pub struct DocShareNode {
     /// ID of document module.
     mod_id: Option<syn::Ident>,
     /// Target item.
-    syn_item: syn::Item,
+    item: syn::Item,
 }
 
 impl DocShareNode {
@@ -56,14 +56,14 @@ impl DocShareNode {
     }
 
     /// Returns item.
-    pub fn syn_item(&self) -> &syn::Item {
-        &self.syn_item
+    pub fn item(&self) -> &syn::Item {
+        &self.item
     }
 
     /// Validate inputs.
     pub fn validate(&self) -> Result<(), TokenStream> {
-        if !(self.syn_item.as_ref() as &BaseItem).is_documentable() {
-            let item = SkipAttr::reparse(&self.syn_item);
+        if !(self.item.as_ref() as &BaseItem).is_documentable() {
+            let item = SkipAttr::reparse(&self.item);
             let err = Error::new_spanned(item, msg::UNEXPECTED_ITEM);
             let err = err.to_compile_error();
             return Err(err);
@@ -75,20 +75,17 @@ impl DocShareNode {
 
 impl Parse for DocShareNode {
     fn parse(input: ParseStream) -> syn::Result<Self> {
-        let syn_item = input.parse::<syn::Item>()?;
         Ok(Self {
             mod_id: None,
-            syn_item,
+            item: input.parse::<syn::Item>()?,
         })
     }
 }
 
 impl ToTokens for DocShareNode {
     fn to_tokens(&self, tokens: &mut TokenStream) {
-        let mod_id = self.mod_id();
-        let syn_item = &self.syn_item();
-        let doc_item = &DocShareMod::new(mod_id, syn_item);
-        tokens.extend(print::print_doc_share_item(syn_item));
-        tokens.extend(print::print_doc_share_mod(doc_item));
+        let doc_mod = &DocShareMod::new(self.mod_id(), self.item());
+        tokens.extend(self.item.to_token_stream());
+        tokens.extend(print::print_doc_share_mod(doc_mod));
     }
 }

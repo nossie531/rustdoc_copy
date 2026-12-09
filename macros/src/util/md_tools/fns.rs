@@ -4,7 +4,7 @@ use crate::util::md_tools::md_facade::*;
 use pulldown_cmark::{Event, HeadingLevel, Tag, TagEnd};
 
 /// Returns plain text of Markdown events.
-pub(crate) fn text<'a>(events: impl Iterator<Item = Event<'a>>) -> String {
+pub fn text<'a>(events: impl Iterator<Item = Event<'a>>) -> String {
     MdPrinter::print(events.filter(|x| matches!(x, Event::Text(_))))
 }
 
@@ -13,7 +13,7 @@ pub(crate) fn text<'a>(events: impl Iterator<Item = Event<'a>>) -> String {
 /// # Panics
 ///
 /// Panics if level is overflowed (MIN: 1, MAX: 6).
-pub(crate) fn add_level<'a>(event: Event<'a>, delta: i8) -> Event<'a> {
+pub fn add_level<'a>(event: Event<'a>, delta: i8) -> Event<'a> {
     return match event {
         Event::Start(Tag::Heading { level, .. }) => {
             let new_heading = new_heading(add_lv(level, delta));

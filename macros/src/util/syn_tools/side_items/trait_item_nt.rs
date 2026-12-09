@@ -1,12 +1,12 @@
 //! Provider of [`TraitItemNt`].
 
-use crate::util::syn_tools::*;
 use crate::*;
+use crate::util::syn_tools::*;
 use std::mem;
 
-/// Newtype of [`syn::TraitItem`].
+/// New-type of [`syn::TraitItem`].
 #[repr(transparent)]
-pub(crate) struct TraitItemNt(syn::TraitItem);
+pub struct TraitItemNt(syn::TraitItem);
 
 impl TraitItemNt {
     /// Returns a new immutable reference if given item is target item.

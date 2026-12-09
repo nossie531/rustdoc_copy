@@ -1,17 +1,18 @@
 //! Document printing system.
 
-#![cfg(feature = "doc_on")]
-
-pub(crate) mod terms;
-pub(crate) use print_doc_chunk_mod::*;
-pub(crate) use print_doc_file_mod::*;
-pub(crate) use print_doc_share_item::*;
-pub(crate) use print_doc_share_mod::*;
-pub(crate) mod doc_share_self;
+pub mod terms;
+pub use link_adjuster::*;
+pub use print_doc_chunk_mod::*;
 
 mod link_adjuster;
 mod print_doc_chunk_mod;
-mod print_doc_file_mod;
-mod print_doc_share_item;
-mod print_doc_share_mod;
-use link_adjuster::*;
+
+crate::cfg::from_md! {
+    pub use print_doc_file_mod::*;
+    mod print_doc_file_mod;
+}
+
+crate::cfg::from_rs! {
+    pub use print_doc_share_mod::*;
+    mod print_doc_share_mod;
+}

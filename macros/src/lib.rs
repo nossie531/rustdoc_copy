@@ -3,53 +3,60 @@
 //! _The author of this crate is not good at English._  
 //! _Forgive me if the document is hard to read._
 
-mod doc_parts;
-mod entries;
-mod msg;
-mod nodes;
-mod parse;
-mod print;
-mod util;
+// Show unused warnings only all features enabled.
+#![cfg_attr(
+    not(all(feature = "doc_on", feature = "from_md", feature = "from_rs")),
+    allow(unused)
+)]
+
+// Rename.
 use proc_macro as pm;
 
-/// Includes Markdown file as given name module.
-#[proc_macro]
-pub fn doc_file(input: pm::TokenStream) -> pm::TokenStream {
-    entries::proc_doc_file(input)
+// Common items.
+mod cfg;
+mod entries;
+
+// Limited items.
+crate::cfg::doc_on! {
+    mod doc_parts;
+    mod msg;
+    mod nodes;
+    mod parse;
+    mod print;
+    mod util;
 }
 
-/// Shares documentation comment as given name module.
-///
-/// # `doc_share::Self`
-///
-/// `doc_share` enables `doc_share::Self` in API paths in document.
-/// This is similar to `Self` at there. But while the latter changes
-/// the meaning of the target before and after copying the document,
-/// the former keeps the target.
-///
-/// In shortcut style link, `"doc_share::"` prefix is removed
-/// at link text. For example, ``[`doc_share::Self::item`]`` is
-/// parsed as ``[`Self::item`](SomeTarget::item)``.
-///
-/// # Examples
-///
-/// ```
-/// use rustdoc_copy::prelude::*;
-///
-/// /// My function.
-/// #[doc_share(doc)]
-/// pub fn my_func() {
-///     println("`my_func` is called.");
-/// }
-///
-/// #[doc = doc::all!()]
-/// pub fn my_func_alias() {
-///     my_func();
-/// }
-/// ```
-#[proc_macro_attribute]
-pub fn doc_share(attr: pm::TokenStream, body: pm::TokenStream) -> pm::TokenStream {
-    entries::proc_doc_share(attr, body)
+cfg::from_md! {
+    /// Includes Markdown file as given name module.
+    #[proc_macro]
+    pub fn doc_file(input: pm::TokenStream) -> pm::TokenStream {
+        entries::proc_doc_file(input)
+    }
+}
+
+cfg::from_rs! {
+    /// Shares documentation comment as given name module.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use rustdoc_copy::prelude::*;
+    ///
+    /// /// My function.
+    /// #[doc_share(doc)]
+    /// pub fn my_func() {
+    ///     println("`my_func` is called.");
+    /// }
+    ///
+    /// #[doc = doc::all!()]
+    /// pub fn my_func_alias() {
+    ///     my_func();
+    /// }
+    /// ```
+    #[proc_macro_attribute]
+    pub fn doc_share(attr: pm::TokenStream, body: pm::TokenStream) -> pm::TokenStream {
+        entries::proc_doc_share(attr, body)
+    }
 }
 
 /// Disables documentations if `doc_on` feature flag is OFF.
@@ -82,7 +89,11 @@ pub fn doc_share(attr: pm::TokenStream, body: pm::TokenStream) -> pm::TokenStrea
 /// edition = "2024"
 ///
 /// [dependencies]
-/// rustdoc_copy = { version = "0.2.0", default-features = false }
+/// rustdoc_copy = {
+///     version = "0.2.0",
+///     default-features = false,
+///     features = ["from_md", "from_rs"]
+/// }
 ///
 /// [features]
 /// doc_on = ["rustdoc_copy/doc_on"]

@@ -1,16 +1,18 @@
 //! Document parts.
 
-#![cfg(feature = "doc_on")]
-
-pub(crate) mod chunk_id;
-pub(crate) use doc_chunk::*;
-pub(crate) use doc_chunk_mod::*;
-pub(crate) use doc_file_mod::*;
-pub(crate) use doc_meta::*;
-pub(crate) use doc_share_mod::*;
+pub mod chunk_id;
+pub use doc_chunk::*;
+pub use doc_chunk_mod::*;
 
 mod doc_chunk;
 mod doc_chunk_mod;
-mod doc_file_mod;
-mod doc_meta;
-mod doc_share_mod;
+
+crate::cfg::from_md! {
+    pub use doc_file_mod::*;
+    mod doc_file_mod;
+}
+
+crate::cfg::from_rs! {
+    pub use doc_share_mod::*;
+    mod doc_share_mod;
+}

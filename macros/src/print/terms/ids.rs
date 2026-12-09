@@ -30,46 +30,46 @@ const SIDE: &str = "side";
 const SUB: &str = "sub";
 
 /// Returns ID of head macros.
-pub(crate) fn head() -> syn::Ident {
+pub fn head() -> syn::Ident {
     ns::id(HEAD)
 }
 
 /// Returns ID of body macros.
-pub(crate) fn body() -> syn::Ident {
+pub fn body() -> syn::Ident {
     ns::id(BODY)
 }
 
 /// Returns ID of top macros.
-pub(crate) fn top() -> syn::Ident {
+pub fn top() -> syn::Ident {
     ns::id(TOP)
 }
 
 /// Returns ID of subs macros.
-pub(crate) fn subs() -> syn::Ident {
+pub fn subs() -> syn::Ident {
     ns::id(SUBS)
 }
 
 /// Returns ID of definitions macros.
-pub(crate) fn defs() -> syn::Ident {
+pub fn defs() -> syn::Ident {
     ns::id(DEFS)
 }
 
 /// Returns ID of all macros.
-pub(crate) fn all() -> syn::Ident {
+pub fn all() -> syn::Ident {
     ns::id(ALL)
 }
 
 /// Returns ID of base modules.
-pub(crate) fn base() -> syn::Ident {
+pub fn base() -> syn::Ident {
     ns::id(BASE)
 }
 
 /// Returns ID of side modules.
-pub(crate) fn side() -> syn::Ident {
+pub fn side() -> syn::Ident {
     ns::id(SIDE)
 }
 
 /// Returns ID of sub modules.
-pub(crate) fn sub() -> syn::Ident {
+pub fn sub() -> syn::Ident {
     ns::id(SUB)
 }

@@ -20,7 +20,7 @@ fn simple() {
 }
 
 #[test]
-fn with_common_mark_features() {
+fn common_mark_features() {
     use doc::sub::footnotes as ft;
     use doc::sub::image_definitions as id;
     use doc::sub::link_definitions as ld;
@@ -47,7 +47,7 @@ fn with_common_mark_features() {
 }
 
 #[test]
-fn with_root_fragment() {
+fn root_fragment() {
     doc_file!(doc, "md/simple.md#");
     let data = [
         (doc::head!().trim(), ""),
@@ -61,7 +61,7 @@ fn with_root_fragment() {
 }
 
 #[test]
-fn with_unofficial_header() {
+fn unofficial_header() {
     doc_file!(doc, "md/unofficial_header.md#");
     let data = [
         (doc::head!().trim(), ""),
@@ -75,7 +75,7 @@ fn with_unofficial_header() {
 }
 
 #[test]
-fn with_multi_sections() {
+fn multi_sections() {
     use doc::sub::section_a as doc_a;
     use doc::sub::section_a::sub::section_x as doc_ax;
     use doc::sub::section_a::sub::section_y as doc_ay;
@@ -110,10 +110,10 @@ fn with_multi_sections() {
 }
 
 #[test]
-fn with_parts() {
+fn multi_parts() {
     use doc::sub::sub1;
     use doc::sub::sub2;
-    doc_file!(doc, "md/parts.md");
+    doc_file!(doc, "md/multi_parts.md");
 
     let data = [
         (doc::head!(), vec!["Root 1st."]),
@@ -140,7 +140,7 @@ fn with_parts() {
 }
 
 #[test]
-fn with_common_titles_in_sec() {
+fn common_titles_in_sec() {
     use doc::sub::common_title as sec0;
     use doc::sub::common_title_1 as sec1;
     use doc::sub::common_title_2 as sec2;
@@ -163,7 +163,7 @@ fn with_common_titles_in_sec() {
 }
 
 #[test]
-fn with_common_titles_in_doc() {
+fn common_titles_in_doc() {
     doc_file!(sec_a_sub, "md/common_titles_in_doc.md#common-title");
     doc_file!(sec_b_sub, "md/common_titles_in_doc.md#common-title-1");
     doc_file!(sec_c_sub, "md/common_titles_in_doc.md#common-title-2");
@@ -183,7 +183,7 @@ fn with_common_titles_in_doc() {
 }
 
 #[test]
-fn with_links() {
+fn links() {
     use doc::sub;
     doc_file!(doc, "md/links.md#");
 
@@ -204,15 +204,16 @@ fn with_links() {
 }
 
 #[test]
-fn with_copy_guard() {
+fn copy_guard() {
     use doc::sub;
-    doc_file!(doc, "md/copy_guard.md#");
+    doc_file!(doc, "md/copy_guard.md#", "https://www.example.com/");
 
     #[rustfmt::skip]
     let data = [
         (sub::inline::body!(), "[link]"),
         (sub::shortcut::body!(), "[link-sc]"),
-        (sub::reference::body!(), "[link-ref][link-ref]"),
+        (sub::reference::body!(), "[link-ref][link-def]"),
+        (sub::redundant::body!(), "[`link-redundant`]"),
     ];
 
     for (asis, tobe) in data {

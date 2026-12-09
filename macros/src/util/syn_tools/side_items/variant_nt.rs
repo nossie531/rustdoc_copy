@@ -3,9 +3,9 @@
 use crate::util::syn_tools::*;
 use std::mem;
 
-/// Newtype of [`syn::Variant`].
+/// New-type of [`syn::Variant`].
 #[repr(transparent)]
-pub(crate) struct VariantNt(syn::Variant);
+pub struct VariantNt(syn::Variant);
 
 impl SideItem for VariantNt {
     fn id(&self, _index: usize) -> String {

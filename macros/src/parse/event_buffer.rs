@@ -10,7 +10,7 @@ use std::mem;
 /// This type buffers input events.
 /// And then split them to block level.
 #[derive(Default)]
-pub(crate) struct EventBuffer<'a> {
+pub struct EventBuffer<'a> {
     /// Buffer.
     buf: Vec<Event<'a>>,
     /// Nest level.

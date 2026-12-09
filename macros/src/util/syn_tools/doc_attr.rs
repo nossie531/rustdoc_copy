@@ -1,43 +1,15 @@
 //! `doc` attribute value reading tools.
 
-use syn::parse_quote;
-
-/// Returns `doc` attribute values.
-pub(crate) fn read_attr(attr: &syn::Attribute) -> Option<String> {
-    Some(trim_doc_first_sp(&doc_val(attr)?).to_string())
-}
-
 /// Returns concatenated `doc` attribute values.
-pub(crate) fn read_attrs(attrs: &[syn::Attribute]) -> String {
+pub fn read_attrs(attrs: &[syn::Attribute]) -> String {
     attrs
         .iter()
-        .filter_map(read_attr)
+        .filter_map(doc_val)
         .collect::<Vec<_>>()
         .join("\n")
 }
 
-/// Returns `doc` attribute.
-pub(crate) fn to_attr(text: &str) -> syn::Attribute {
-    parse_quote!(#[doc = #text])
-}
-
-/// Returns text without first SP.
-///
-/// # Notes
-///
-/// Most documentation comments start with single SP.
-///
-/// ```no_run
-/// /// <--- Remove this single SP!
-/// fn my_func() {
-///     println!("`my_func` is called.");
-/// }
-/// ```
-fn trim_doc_first_sp(text: &str) -> &str {
-    text.strip_prefix(" ").unwrap_or(text)
-}
-
-/// Returns text of `doc` attribute from some attribute.
+/// Returns text of `doc` attribute.
 ///
 /// # Notes
 ///
@@ -50,7 +22,7 @@ fn trim_doc_first_sp(text: &str) -> &str {
 /// - `#[not_doc = "This is doc comment."]`
 ///
 /// (Others returns [`None`], because it is illegal format.)
-fn doc_val(attr: &syn::Attribute) -> Option<String> {
+pub fn doc_val(attr: &syn::Attribute) -> Option<String> {
     let syn::Meta::NameValue(ref nv) = attr.meta else {
         return None;
     };

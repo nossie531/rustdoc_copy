@@ -3,7 +3,7 @@
 use crate::doc_parts::*;
 
 /// Module parts for [`DocChunk`].
-pub(crate) struct DocChunkMod<'a, 'd> {
+pub struct DocChunkMod<'a, 'd> {
     /// Document module path.
     mod_path: &'a syn::Path,
     /// Document chunk.

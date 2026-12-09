@@ -4,19 +4,19 @@ use proc_macro2::Span;
 use syn::punctuated::Punctuated;
 
 /// Returns a new identifier.
-pub(crate) fn id(id: &str) -> syn::Ident {
+pub fn id(id: &str) -> syn::Ident {
     syn::Ident::new(id, Span::mixed_site())
 }
 
 /// Returns path from IDs.
-pub(crate) fn path<'a>(idents: impl IntoIterator<Item = &'a syn::Ident>) -> syn::Path {
+pub fn path<'a>(idents: impl IntoIterator<Item = &'a syn::Ident>) -> syn::Path {
     let mut ret = new_path();
     ret.segments.extend(segments(idents));
     ret
 }
 
 /// Returns path with new segment.
-pub(crate) fn path_with<'a>(
+pub fn path_with<'a>(
     path: &syn::Path,
     idents: impl IntoIterator<Item = &'a syn::Ident>,
 ) -> syn::Path {
