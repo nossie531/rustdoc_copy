@@ -275,11 +275,11 @@ See [CHANGELOG](CHANGELOG.md).
 
 <!-- links -->
 
-[`doc_share`]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/attr.doc_share.html
-[`doc_file`]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/macro.doc_file.html
-[`doc_on_only`]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/attr.doc_on_only.html
-[docs::normal_path_error]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/docs/normal_path_error/index.html
-[docs::self_path_warning]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/docs/self_path_error/index.html
-[doc_file#fragment-key]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/macro.doc_file.html#fragment-key
-[doc_file#link-copy-guard]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/macro.doc_file.html#link-copy-guard
-[doc_share#doc-share-self]: https://docs.rs/rustdoc_copy/0.2.0/rustdoc_copy/attr.doc_share.html#doc-share-self
+[`doc_share`]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/attr.doc_share.html
+[`doc_file`]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/macro.doc_file.html
+[`doc_on_only`]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/attr.doc_on_only.html
+[docs::normal_path_error]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/docs/normal_path_error/index.html
+[docs::self_path_warning]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/docs/self_path_error/index.html
+[doc_file#fragment-key]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/macro.doc_file.html#fragment-key
+[doc_file#link-copy-guard]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/macro.doc_file.html#link-copy-guard
+[doc_share#doc-share-self]: https://docs.rs/rustdoc_copy/0.3.0/rustdoc_copy/attr.doc_share.html#doc-share-self
